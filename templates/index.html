@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Backup Cleaner</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="box">
+    <h2>Latest Backup Mover</h2>
+
+    <input type="text" id="source" placeholder="Source Folder Path">
+    <input type="text" id="destination" placeholder="Destination Folder Path">
+
+    <button onclick="startProcess()">Start</button>
+
+    <pre id="output"></pre>
+</div>
+
+<script>
+function startProcess() {
+    const source = document.getElementById('source').value;
+    const destination = document.getElementById('destination').value;
+
+    fetch('/process', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `source=${encodeURIComponent(source)}&destination=${encodeURIComponent(destination)}`
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('output').textContent =
+            JSON.stringify(data, null, 4);
+    });
+}
+</script>
+
+</body>
+</html>
